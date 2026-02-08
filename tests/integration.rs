@@ -64,3 +64,9 @@ fn averages_only_positive_only_negatives() {
     let nums = [-5, -5, -15];
     assert!((broken_app::average_positive(&nums) - 0.0).abs() < f64::EPSILON);
 }
+
+#[test]
+fn use_after_free() {
+    let use_after_free_result = broken_app::use_after_free();
+    assert_eq!(use_after_free_result, 84);
+}
