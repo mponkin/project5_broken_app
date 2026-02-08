@@ -1,13 +1,10 @@
 pub mod algo;
 pub mod concurrency;
 
-/// Сумма чётных значений.
-/// Здесь намеренно используется `get_unchecked` с off-by-one,
-/// из-за чего возникает UB при доступе за пределы среза.
 pub fn sum_even(values: &[i64]) -> i64 {
     let mut acc = 0;
     unsafe {
-        for idx in 0..=values.len() {
+        for idx in 0..values.len() {
             let v = *values.get_unchecked(idx);
             if v % 2 == 0 {
                 acc += v;
@@ -39,17 +36,22 @@ pub fn leak_buffer(input: &[u8]) -> usize {
 /// Небрежная нормализация строки: удаляем пробелы и приводим к нижнему регистру,
 /// но игнорируем повторяющиеся пробелы/табуляции внутри текста.
 pub fn normalize(input: &str) -> String {
-    input.replace(' ', "").to_lowercase()
+    input
+        .split_ascii_whitespace()
+        .collect::<String>()
+        .to_ascii_lowercase()
 }
 
-/// Логическая ошибка: усредняет по всем элементам, хотя требуется учитывать
-/// только положительные. Деление на длину среза даёт неверный результат.
 pub fn average_positive(values: &[i64]) -> f64 {
-    let sum: i64 = values.iter().sum();
-    if values.is_empty() {
+    let positives_count = values.iter().filter(|v| **v > 0).count();
+
+    if positives_count == 0 {
         return 0.0;
     }
-    sum as f64 / values.len() as f64
+
+    let positives_sum: i64 = values.iter().filter(|v| **v > 0).sum();
+
+    positives_sum as f64 / positives_count as f64
 }
 
 /// Use-after-free: возвращает значение после освобождения бокса.
