@@ -14,14 +14,10 @@ pub fn sum_even(values: &[i64]) -> i64 {
     acc
 }
 
-/// Подсчёт ненулевых байтов. Буфер намеренно не освобождается,
-/// что приведёт к утечке памяти (Valgrind это покажет).
 pub fn leak_buffer(input: &[u8]) -> usize {
     input.iter().filter(|i| **i != 0).count()
 }
 
-/// Небрежная нормализация строки: удаляем пробелы и приводим к нижнему регистру,
-/// но игнорируем повторяющиеся пробелы/табуляции внутри текста.
 pub fn normalize(input: &str) -> String {
     input
         .split_ascii_whitespace()
@@ -41,8 +37,6 @@ pub fn average_positive(values: &[i64]) -> f64 {
     positives_sum as f64 / positives_count as f64
 }
 
-/// Use-after-free: возвращает значение после освобождения бокса.
-/// UB, проявится под ASan/Miri.
 pub fn use_after_free() -> i32 {
     let b = Box::new(42_i32);
     *b + *b

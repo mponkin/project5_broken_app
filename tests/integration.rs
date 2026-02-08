@@ -70,3 +70,14 @@ fn use_after_free() {
     let use_after_free_result = broken_app::use_after_free();
     assert_eq!(use_after_free_result, 84);
 }
+
+#[test]
+fn race_increment_counts_correct() {
+    let iterations = 300;
+    let threads = 4;
+
+    assert_eq!(
+        broken_app::concurrency::race_increment(iterations, threads),
+        (iterations * threads) as u64
+    )
+}
