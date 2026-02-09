@@ -27,7 +27,7 @@ fn bench_race_increment(c: &mut Criterion) {
     let iterations = 100_000;
     let threads_count = 4;
     c.bench_function("race_increment", |b| {
-        let _ = b.iter(|| concurrency::race_increment(iterations, threads_count));
+        b.iter(|| concurrency::race_increment(iterations, threads_count));
     });
 }
 
