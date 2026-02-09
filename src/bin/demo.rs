@@ -1,18 +1,22 @@
-use broken_app::{algo, leak_buffer, normalize, sum_even};
+use broken_app::{algo, concurrency, leak_buffer, sum_even};
 
 fn main() {
-    let nums = [1, 2, 3, 4];
+    let nums = (1..100000000).collect::<Vec<_>>();
     println!("sum_even: {}", sum_even(&nums));
 
-    let data = [1_u8, 0, 2, 3];
+    let data = (1..100000000).map(|n| (n & 0xFF) as u8).collect::<Vec<_>>();
     println!("non-zero bytes: {}", leak_buffer(&data));
 
-    let text = " Hello World ";
-    println!("normalize: {}", normalize(text));
+    let fib_n = 41;
+    let fib = algo::slow_fib(fib_n);
+    println!("fib({fib_n}): {fib}");
 
-    let fib = algo::slow_fib(20);
-    println!("fib(20): {}", fib);
+    let nums = (1..60000).collect::<Vec<_>>();
+    let uniq = algo::slow_dedup(&nums);
+    println!("dedup len: {}", uniq.len());
 
-    let uniq = algo::slow_dedup(&[1, 2, 2, 3, 1, 4, 4]);
-    println!("dedup: {:?}", uniq);
+    let iterations = 1000000;
+    let threads = 4;
+    let count = concurrency::race_increment(iterations, threads);
+    println!("race_increment count {count}");
 }
