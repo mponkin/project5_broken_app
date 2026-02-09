@@ -2,16 +2,7 @@ pub mod algo;
 pub mod concurrency;
 
 pub fn sum_even(values: &[i64]) -> i64 {
-    let mut acc = 0;
-    unsafe {
-        for idx in 0..values.len() {
-            let v = *values.get_unchecked(idx);
-            if v % 2 == 0 {
-                acc += v;
-            }
-        }
-    }
-    acc
+    values.iter().filter(|i| **i & 1 == 0).sum()
 }
 
 pub fn leak_buffer(input: &[u8]) -> usize {

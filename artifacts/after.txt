@@ -1,0 +1,25 @@
+Found 11 outliers among 100 measurements (11.00%)
+  4 (4.00%) high mild
+  7 (7.00%) high severe
+
+slow_fib                time:   [22.084 ns 22.159 ns 22.233 ns]
+                        change: [-100.000% -100.000% -100.000%] (p = 0.00 < 0.05)
+                        Performance has improved.
+Found 4 outliers among 100 measurements (4.00%)
+  2 (2.00%) low mild
+  1 (1.00%) high mild
+  1 (1.00%) high severe
+
+slow_dedup              time:   [155.00 µs 155.63 µs 156.32 µs]
+                        change: [-98.289% -98.275% -98.263%] (p = 0.00 < 0.05)
+                        Performance has improved.
+Found 8 outliers among 100 measurements (8.00%)
+  6 (6.00%) high mild
+  2 (2.00%) high severe
+
+race_increment          time:   [4.2981 ms 4.3101 ms 4.3229 ms]
+                        change: [-81.971% -81.899% -81.825%] (p = 0.00 < 0.05)
+                        Performance has improved.
+Found 2 outliers among 100 measurements (2.00%)
+  1 (1.00%) high mild
+  1 (1.00%) high severe

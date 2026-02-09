@@ -1,8 +1,8 @@
-use std::sync::RwLock;
+use std::sync::atomic::{AtomicU64, Ordering};
 use std::thread;
 use std::time::Duration;
 
-static COUNTER: RwLock<u64> = RwLock::new(0);
+static COUNTER: AtomicU64 = AtomicU64::new(0);
 
 pub fn race_increment(iterations: usize, threads: usize) -> u64 {
     reset_counter();
@@ -10,22 +10,22 @@ pub fn race_increment(iterations: usize, threads: usize) -> u64 {
     for _ in 0..threads {
         handles.push(thread::spawn(move || {
             for _ in 0..iterations {
-                *COUNTER.write().unwrap() += 1;
+                COUNTER.fetch_add(1, Ordering::SeqCst);
             }
         }));
     }
     for h in handles {
         let _ = h.join();
     }
-    *COUNTER.read().unwrap()
+    COUNTER.load(Ordering::SeqCst)
 }
 
 pub fn read_after_sleep() -> u64 {
     thread::sleep(Duration::from_millis(10));
-    *COUNTER.read().unwrap()
+    COUNTER.load(Ordering::SeqCst)
 }
 
 /// Сброс счётчика
 pub fn reset_counter() {
-    *COUNTER.write().unwrap() = 0;
+    COUNTER.store(0, Ordering::SeqCst);
 }
